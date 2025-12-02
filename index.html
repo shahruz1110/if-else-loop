@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: If-Else va For Loop - To'liq Qo'llanma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .section h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            border-left: 5px solid #667eea;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .output {
+            background: #f0f8ff;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        .output-title {
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .interactive-demo {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .demo-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .demo-output {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            min-height: 50px;
+            font-family: monospace;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #666;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .syntax-highlight {
+            background: #e8f5e9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 JavaScript: If-Else va For Loop</h1>
+            <p>To'liq qo'llanma, misollar va interaktiv bilan</p>
+        </header>
+
+        <!-- IF-ELSE BO'LIMI -->    
+        <div class="section">
+            <h2>📌 If-Else - Shartli Operatorlar</h2>
+            
+            <h3>If-Else nima?</h3>
+            <p><strong>If-Else</strong> - bu JavaScriptda shartlarni tekshirish va ularga qarab turli xil kod blokini ishga tushirish uchun ishlatiladigan boshqaruv strukturasi. Bu dasturga qaror qabul qilish imkonini beradi.</p>
+
+            <div class="highlight-box">
+                <strong>⚡ Asosiy maqsad:</strong> Ma'lum bir shart bajarilganda bir kod ishga tushadi, bajarilmaganda boshqa kod ishlaydi.
+            </div>
+
+            <h3>Sintaksis:</h3>
+            <div class="code-block"><span class="keyword">if</span> (shart) {
+    <span class="comment">// Shart to'g'ri bo'lsa bu kod ishlaydi</span>
+} <span class="keyword">else if</span> (boshqa_shart) {
+    <span class="comment">// Birinchi shart yolg'on, bu shart to'g'ri bo'lsa ishlaydi</span>
+} <span class="keyword">else</span> {
+    <span class="comment">// Barcha shartlar yolg'on bo'lsa bu kod ishlaydi</span>
+}</div>
+
+            <h3>Misollar:</h3>
+
+            <h4>1-misol: Yoshni tekshirish</h4>
+            <div class="code-block"><span class="keyword">let</span> yosh = <span class="number">17</span>;
+
+<span class="keyword">if</span> (yosh >= <span class="number">18</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Siz kattasiz"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Siz hali voyaga yetmagansiz"</span>);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                Siz hali voyaga yetmagansiz
+            </div>
+
+            <h4>2-misol: Bahoni tekshirish</h4>
+            <div class="code-block"><span class="keyword">let</span> baho = <span class="number">85</span>;
+
+<span class="keyword">if</span> (baho >= <span class="number">90</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"A'lo - 5"</span>);
+} <span class="keyword">else if</span> (baho >= <span class="number">70</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Yaxshi - 4"</span>);
+} <span class="keyword">else if</span> (baho >= <span class="number">50</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Qoniqarli - 3"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Yomon - 2"</span>);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                Yaxshi - 4
+            </div>
+
+            <h4>3-misol: Juft yoki toq sonni aniqlash</h4>
+            <div class="code-block"><span class="keyword">let</span> son = <span class="number">15</span>;
+
+<span class="keyword">if</span> (son % <span class="number">2</span> === <span class="number">0</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(son + <span class="string">" - juft son"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(son + <span class="string">" - toq son"</span>);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                15 - toq son
+            </div>
+
+            <h3>If-Else xususiyatlari:</h3>
+            <ul>
+                <li>✅ Mantiqiy qarorlar qabul qilish uchun ishlatiladi</li>
+                <li>✅ Bitta shart yoki bir nechta shartlarni tekshirish mumkin</li>
+                <li>✅ <span class="syntax-highlight">else if</span> orqali ko'plab shartlarni zanjir qilish mumkin</li>
+                <li>✅ Shartlar mantiqiy qiymat qaytarishi kerak (true yoki false)</li>
+                <li>✅ Ichma-ich (nested) if-else ishlatish mumkin</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Maslahat:</strong> Agar faqat ikkita holat bo'lsa, <span class="syntax-highlight">ternary operator</span> ishlatish qulay: 
+                <code>let natija = yosh >= 18 ? "Katta" : "Kichik";</code>
+            </div>
+        </div>
+
+        <!-- FOR LOOP BO'LIMI -->
+        <div class="section">
+            <h2>🔄 For Loop - Takrorlanish Operatori</h2>
+            
+            <h3>For Loop nima?</h3>
+            <p><strong>For Loop</strong> - bu JavaScriptda kodni ma'lum bir necha marta takrorlash uchun ishlatiladigan tsikl. U ayniqsa massivlar bilan ishlashda va ma'lum sondagi operatsiyalarni bajarish uchun juda qulay.</p>
+
+            <div class="highlight-box">
+                <strong>⚡ Asosiy maqsad:</strong> Bir xil kodni ko'p marta takrorlash, har safar o'zgaruvchining qiymatini o'zgartirish.
+            </div>
+
+            <h3>Sintaksis:</h3>
+            <div class="code-block"><span class="keyword">for</span> (boshlang'ich; shart; qadam) {
+    <span class="comment">// Har bir takrorlashda bajariladigan kod</span>
+}
+
+<span class="comment">// Tushuntirish:</span>
+<span class="comment">// boshlang'ich: o'zgaruvchini e'lon qilish (let i = 0)</span>
+<span class="comment">// shart: tsikl qachongacha ishlashi (i < 10)</span>
+<span class="comment">// qadam: har safar o'zgaruvchini qanday o'zgartirish (i++)</span></div>
+
+            <h3>Misollar:</h3>
+
+            <h4>1-misol: 1 dan 5 gacha sonlarni chiqarish</h4>
+            <div class="code-block"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i <= <span class="number">5</span>; i++) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Raqam: "</span> + i);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                Raqam: 1<br>
+                Raqam: 2<br>
+                Raqam: 3<br>
+                Raqam: 4<br>
+                Raqam: 5
+            </div>
+
+            <h4>2-misol: Massiv elementlarini chiqarish</h4>
+            <div class="code-block"><span class="keyword">let</span> mevalar = [<span class="string">"Olma"</span>, <span class="string">"Banan"</span>, <span class="string">"Uzum"</span>, <span class="string">"Anor"</span>];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < mevalar.<span class="function">length</span>; i++) {
+    <span class="function">console</span>.<span class="function">log</span>(i + <span class="string">": "</span> + mevalar[i]);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                0: Olma<br>
+                1: Banan<br>
+                2: Uzum<br>
+                3: Anor
+            </div>
+
+            <h4>3-misol: Ko'paytirish jadvali</h4>
+            <div class="code-block"><span class="keyword">let</span> son = <span class="number">7</span>;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {
+    <span class="keyword">let</span> natija = son * i;
+    <span class="function">console</span>.<span class="function">log</span>(son + <span class="string">" x "</span> + i + <span class="string">" = "</span> + natija);
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                7 x 1 = 7<br>
+                7 x 2 = 14<br>
+                7 x 3 = 21<br>
+                ...<br>
+                7 x 10 = 70
+            </div>
+
+            <h4>4-misol: Juft sonlarni chiqarish</h4>
+            <div class="code-block"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i <= <span class="number">20</span>; i++) {
+    <span class="keyword">if</span> (i % <span class="number">2</span> === <span class="number">0</span>) {
+        <span class="function">console</span>.<span class="function">log</span>(i);
+    }
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
+            </div>
+
+            <h3>For Loop xususiyatlari:</h3>
+            <ul>
+                <li>✅ Ma'lum sondagi takrorlashlar uchun ideal</li>
+                <li>✅ Massivlar va ro'yxatlar bilan ishlash uchun qulay</li>
+                <li>✅ Ichma-ich (nested) for loop ishlatish mumkin</li>
+                <li>✅ <span class="syntax-highlight">break</span> - tsiklni to'xtatish</li>
+                <li>✅ <span class="syntax-highlight">continue</span> - joriy iteratsiyani o'tkazib yuborish</li>
+            </ul>
+
+            <h4>Break va Continue misollari:</h4>
+            <div class="code-block"><span class="comment">// Break - tsiklni to'xtatish</span>
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {
+    <span class="keyword">if</span> (i === <span class="number">6</span>) {
+        <span class="keyword">break</span>; <span class="comment">// 6 ga yetganda to'xtaydi</span>
+    }
+    <span class="function">console</span>.<span class="function">log</span>(i);
+}
+<span class="comment">// Natija: 1, 2, 3, 4, 5</span>
+
+<span class="comment">// Continue - iteratsiyani o'tkazib yuborish</span>
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {
+    <span class="keyword">if</span> (i % <span class="number">2</span> === <span class="number">0</span>) {
+        <span class="keyword">continue</span>; <span class="comment">// Juft sonlarni o'tkazib yuboradi</span>
+    }
+    <span class="function">console</span>.<span class="function">log</span>(i);
+}
+<span class="comment">// Natija: 1, 3, 5, 7, 9</span></div>
+        </div>
+
+        <!-- FARQLAR BO'LIMI -->
+        <div class="section">
+            <h2>⚖️ If-Else va For Loop farqlari</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Xususiyat</th>
+                        <th>If-Else</th>
+                        <th>For Loop</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Maqsad</strong></td>
+                        <td>Shartlarni tekshirish va qaror qabul qilish</td>
+                        <td>Kodni bir necha marta takrorlash</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ishlatilishi</strong></td>
+                        <td>Bir martalik shartli bajarish</td>
+                        <td>Ko'p martalik takroriy bajarish</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bajarilish soni</strong></td>
+                        <td>Maksimum bir marta (shart to'g'ri bo'lsa)</td>
+                        <td>Ko'p marta (belgilangan sonigacha)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sintaksis</strong></td>
+                        <td>if (shart) { ... } else { ... }</td>
+                        <td>for (i=0; i&lt;10; i++) { ... }</td>
+                    </tr>
+                    <tr>
+                        <td><strong>O'zgaruvchi</strong></td>
+                        <td>Har qanday o'zgaruvchi bilan ishlaydi</td>
+                        <td>Odatda hisoblagich o'zgaruvchi (i, j)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Massivlar bilan</strong></td>
+                        <td>Bitta elementni tekshirish</td>
+                        <td>Barcha elementlarni ko'rib chiqish</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mantiq</strong></td>
+                        <td>Qaror qabul qilish mantigi</td>
+                        <td>Takrorlash mantigi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Misol holat</strong></td>
+                        <td>Yosh tekshirish, kirish huquqini berish</td>
+                        <td>Ro'yxatni chop etish, hisoblash</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Birgalikda ishlatish:</h3>
+            <p>If-Else va For Loop ko'pincha birgalikda ishlatiladi:</p>
+            
+            <div class="code-block"><span class="comment">// For Loop ichida If-Else</span>
+<span class="keyword">let</span> sonlar = [<span class="number">5</span>, <span class="number">12</span>, <span class="number">8</span>, <span class="number">20</span>, <span class="number">3</span>, <span class="number">15</span>];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < sonlar.<span class="function">length</span>; i++) {
+    <span class="keyword">if</span> (sonlar[i] > <span class="number">10</span>) {
+        <span class="function">console</span>.<span class="function">log</span>(sonlar[i] + <span class="string">" - katta son"</span>);
+    } <span class="keyword">else</span> {
+        <span class="function">console</span>.<span class="function">log</span>(sonlar[i] + <span class="string">" - kichik son"</span>);
+    }
+}</div>
+            <div class="output">
+                <div class="output-title">Natija:</div>
+                5 - kichik son<br>
+                12 - katta son<br>
+                8 - kichik son<br>
+                20 - katta son<br>
+                3 - kichik son<br>
+                15 - katta son
+            </div>
+        </div>
+
+        <!-- INTERAKTIV DEMO -->
+        <div class="section">
+            <h2>🎮 Interaktiv Demo</h2>
+            
+            <div class="interactive-demo">
+                <h3 style="margin-bottom: 15px;">If-Else Demo: Yoshni tekshirish</h3>
+                <p>Yoshingizni kiriting va natijani ko'ring:</p>
+                <input type="number" id="yoshInput" placeholder="Yoshingiz" style="padding: 10px; border-radius: 5px; border: none; width: 200px; margin: 10px 0;">
+                <button class="demo-button" onclick="yoshTekshir()">Tekshirish</button>
+                <div class="demo-output" id="yoshNatija"></div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3 style="margin-bottom: 15px;">For Loop Demo: Ko'paytirish jadvali</h3>
+                <p>Son kiriting va uning ko'paytirish jadvalini ko'ring:</p>
+                <input type="number" id="sonInput" placeholder="Son" style="padding: 10px; border-radius: 5px; border: none; width: 200px; margin: 10px 0;">
+                <button class="demo-button" onclick="jadvalKorsatish()">Jadval ko'rsatish</button>
+                <div class="demo-output" id="jadvalNatija"></div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3 style="margin-bottom: 15px;">Kombinatsiya: Juft-Toq sanash</h3>
+                <p>1 dan qaysi songacha sanashni xohlaysiz?</p>
+                <input type="number" id="limitInput" placeholder="Maksimum son" style="padding: 10px; border-radius: 5px; border: none; width: 200px; margin: 10px 0;">
+                <button class="demo-button" onclick="juftToqSanash()">Sanash</button>
+                <div class="demo-output" id="sanashNatija"></div>
+            </div>
+        </div>
+
+        <!-- XULOSA -->
+        <div class="section">
+            <h2>📝 Xulosa</h2>
+            
+            <h3>If-Else haqida xulosa:</h3>
+            <ul>
+                <li>🎯 Shartli mantiqni amalga oshirish uchun ishlatiladi</li>
+                <li>🎯 "Agar... bo'lsa" mantiqini ifodalaydi</li>
+                <li>🎯 Dasturga qaror qabul qilish imkonini beradi</li>
+                <li>🎯 Bitta yoki bir nechta shartlarni tekshirish mumkin</li>
+                <li>🎯 else if orqali ko'plab variantlarni tekshirish</li>
+            </ul>
+
+            <h3>For Loop haqida xulosa:</h3>
+            <ul>
+                <li>🔄 Takrorlanadigan vazifalar uchun ishlatiladi</li>
+                <li>🔄 Ma'lum sondagi iteratsiyalarni bajaradi</li>
+                <li>🔄 Massivlar va kolleksiyalar bilan ishlash uchun ideal</li>
+                <li>🔄 Avtomatik hisoblagich bilan ishlaydi</li>
+                <li>🔄 break va continue orqali nazorat qilish mumkin</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>🎓 Muhim qoida:</strong>
+                <ul>
+                    <li>Qaror qabul qilish kerak bo'lsa → <strong>If-Else</strong> ishlatamiz</li>
+                    <li>Takrorlash kerak bo'lsa → <strong>For Loop</strong> ishlatamiz</li>
+                    <li>Murakkab vazifalar uchun → <strong>Ikkalasini birgalikda</strong> ishlatamiz</li>
+                </ul>
+            </div>
+
+            <h3>Amaliy maslahatlar:</h3>
+            <ol>
+                <li><strong>If-Else uchun:</strong> Shartlarni oddiy va tushunarli qiling</li>
+                <li><strong>For Loop uchun:</strong> Tsikl soni chekli bo'lishiga ishonch hosil qiling</li>
+                <li><strong>Kod yozishda:</strong> Indent (bo'sh joy) dan to'g'ri foydalaning</li>
+                <li><strong>Xatoliklarni oldini olish:</strong> Har doim shartlarni sinab ko'ring</li>
+                <li><strong>Optimallash:</strong> Keraksiz takrorlanishlardan saqlaning</li>
+            </ol>
+
+            <div class="tip-box">
+                <strong>💪 Amaliyot qiling!</strong><br>
+                Bu tushunchalarni to'liq o'zlashtirish uchun ko'proq mashq qilishingiz kerak. Turli vazifalar yechib, o'z misollaringizni yaratishga harakat qiling!
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 JavaScript O'quv Resurslari | Barcha huquqlar himoyalangan</p>
+            <p>Muvaffaqiyatli dasturlash yo'lingiz bilan! 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        function yoshTekshir() {
+            const yosh = document.getElementById('yoshInput').value;
+            const natija = document.getElementById('yoshNatija');
+            
+            if (!yosh) {
+                natija.innerHTML = "❌ Iltimos, yoshingizni kiriting!";
+                return;
+            }
+            
+            if (yosh < 0) {
+                natija.innerHTML = "❌ Yosh manfiy bo'lishi mumkin emas!";
+            } else if (yosh > 0 && yosh < 13) {
+natija.innerHTML = "👶 Siz bolasiz (" + yosh + " yosh)";
+} else if (yosh >= 13 && yosh < 18) {
+natija.innerHTML = "🧒 Siz o'sminsiz (" + yosh + " yosh)";
+} else if (yosh >= 18 && yosh < 60) {
+natija.innerHTML = "👨 Siz kattasiz (" + yosh + " yosh)";
+} else {
+natija.innerHTML = "👴 Siz keksa yoshdasiz (" + yosh + " yosh)";
+}
+        }
+        function jadvalKorsatish() {
+        const son = document.getElementById('sonInput').value;
+        const natija = document.getElementById('jadvalNatija');
+        
+        if (!son) {
+            natija.innerHTML = "❌ Iltimos, son kiriting!";
+            return;
+        }
+        
+        let jadval = "<strong>📊 " + son + " ning ko'paytirish jadvali:</strong><br><br>";
+        
+        for (let i = 1; i <= 10; i++) {
+            jadval += son + " × " + i + " = " + (son * i) + "<br>";
+        }
+        
+        natija.innerHTML = jadval;
+    }
+
+    function juftToqSanash() {
+        const limit = document.getElementById('limitInput').value;
+        const natija = document.getElementById('sanashNatija');
+        
+        if (!limit || limit < 1) {
+            natija.innerHTML = "❌ Iltimos, 1 dan katta son kiriting!";
+            return;
+        }
+        
+        let juftlar = [];
+        let toqlar = [];
+        
+        for (let i = 1; i <= limit; i++) {
+            if (i % 2 === 0) {
+                juftlar.push(i);
+            } else {
+                toqlar.push(i);
+            }
+        }
+        
+        let html = "<strong>📊 1 dan " + limit + " gacha natijalar:</strong><br><br>";
+        html += "<strong>Juft sonlar (" + juftlar.length + " ta):</strong> " + juftlar.join(", ") + "<br>";
+        html += "<strong>Toq sonlar (" + toqlar.length + " ta):</strong> " + toqlar.join(", ");
+        
+        natija.innerHTML = html;
+    }
+
+    // Enter tugmasi bosilganda ham ishlashi uchun
+    document.getElementById('yoshInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') yoshTekshir();
+    });
+    
+    document.getElementById('sonInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') jadvalKorsatish();
+    });
+    
+    document.getElementById('limitInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') juftToqSanash();
+    });
+</script>
+</body>
+</html>
